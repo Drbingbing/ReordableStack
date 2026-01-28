@@ -119,8 +119,11 @@ struct ReorderableStack<Data, ID, Content>: View where Data: RandomAccessCollect
             lastChange = nil
             initialIndex = nil
             initialPosition = nil
-        } completion: {
-            pendingDrop = nil
+            insertionIndex = nil
+        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            self.pendingDrop = nil
         }
     }
     
@@ -170,7 +173,7 @@ struct ReorderableStack<Data, ID, Content>: View where Data: RandomAccessCollect
     private func checkIntersection(position: CGFloat, dragging: ID?, at index: Data.Index) {
         guard let dragging else { return }
         
-        if let initialPosition, initialPosition.contains(position) {
+        if let initialPosition, initialPosition.contains(position), insertionIndex != nil, lastChange != dragging {
             lastChange = dragging
             withAnimation {
                 insertionIndex = initialIndex
