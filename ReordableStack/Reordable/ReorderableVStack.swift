@@ -36,7 +36,6 @@ struct ReorderableVStack<Data, ID, Content>: View where Data: RandomAccessCollec
                 content: content
             )
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .coordinateSpace(.named(coordinateSpaceName))
     }
 }
